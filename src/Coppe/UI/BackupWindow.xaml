@@ -8,6 +8,9 @@
         <Style TargetType="PasswordBox">
             <Setter Property="Padding" Value="8,7"/>
             <Setter Property="BorderBrush" Value="{DynamicResource Outline}"/>
+            <Setter Property="Background" Value="{DynamicResource Surface}"/>
+            <Setter Property="Foreground" Value="{DynamicResource Ink}"/>
+            <Setter Property="CaretBrush" Value="{DynamicResource Ink}"/>
             <Setter Property="VerticalContentAlignment" Value="Center"/>
         </Style>
     </Window.Resources>

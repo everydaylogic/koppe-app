@@ -242,7 +242,7 @@
                 </DockPanel>
             </Border>
 
-            <ListBox x:Name="Items" Grid.Row="3" BorderThickness="0" Padding="0" Background="{DynamicResource Paper}" Focusable="False"
+            <ListBox x:Name="Items" Grid.Row="3" BorderThickness="0" Padding="0" Background="{DynamicResource Paper}" Foreground="{DynamicResource Ink}" Focusable="False"
                      HorizontalContentAlignment="Stretch" SelectionMode="Single" PreviewMouseMove="OnItemsMouseMove"
                      ScrollViewer.HorizontalScrollBarVisibility="Disabled"
                      VirtualizingPanel.IsVirtualizing="True" VirtualizingPanel.VirtualizationMode="Recycling"

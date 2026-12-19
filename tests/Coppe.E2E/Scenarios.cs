@@ -1277,6 +1277,16 @@ internal static partial class Program
         Shot("theme-settings-easy");
         ((TogglePattern)easy.GetCurrentPattern(TogglePattern.Pattern)).Toggle(); Sleep(300);
         Report("印を外すと、また選べる", true, Combo(window, "文字の大きさ").Current.IsEnabled);
+        ((TogglePattern)easy.GetCurrentPattern(TogglePattern.Pattern)).Toggle(); Sleep(300);
+        Press(window, "保存"); Sleep(800);
+        Focus();
+        OpenTap(); Sleep(300);
+        Shot("theme-dark-easy");
+        Report("かんたんモードも暗くなり、大きさはかんたんモードのまま（幅 540）", "True 540", (Brightness(panel) < 70) + " " + PanelSize().Width);
+        CloseAll();
+        window = SettingsFromTray();
+        easy = AutomationElement.FromHandle(window).FindFirst(TreeScope.Descendants, new PropertyCondition(AutomationElement.ControlTypeProperty, ControlType.CheckBox));
+        ((TogglePattern)easy.GetCurrentPattern(TogglePattern.Pattern)).Toggle(); Sleep(300);
         Choose(window, "画面の色", 0);
         Choose(window, "文字の大きさ", 0);
         Press(window, "保存"); Sleep(800);

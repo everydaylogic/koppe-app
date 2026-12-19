@@ -143,7 +143,7 @@ namespace Coppe.UI
             ThemeNote.Visibility = ThemeBox.SelectedValue is int theme && theme == (int)ThemeChoice.System ? Visibility.Visible : Visibility.Collapsed;
         }
 
-        private void OnEasyClicked(object sender, RoutedEventArgs e) => ShowSize();
+        private void OnEasyChanged(object sender, RoutedEventArgs e) => ShowSize();
 
         /// <summary>かんたんモードには、かんたんモードの画面に別の大きさの設定がある。</summary>
         private void ShowSize()

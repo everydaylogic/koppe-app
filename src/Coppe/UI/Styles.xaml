@@ -516,7 +516,7 @@
                                           ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}"
                                           ContentTemplateSelector="{TemplateBinding ItemTemplateSelector}"/>
                         <TextBox x:Name="PART_EditableTextBox" Visibility="Collapsed" Margin="8,0,28,0" VerticalAlignment="Center"
-                                 BorderThickness="0" Background="Transparent" Foreground="{TemplateBinding Foreground}"/>
+                                 BorderThickness="0" Background="Transparent" Foreground="{TemplateBinding Foreground}" CaretBrush="{TemplateBinding Foreground}"/>
                         <Popup x:Name="PART_Popup" Placement="Bottom" VerticalOffset="3" AllowsTransparency="True" Focusable="False"
                                IsOpen="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}">
                             <Border Background="{DynamicResource Surface}" BorderBrush="{DynamicResource Outline}" BorderThickness="1" CornerRadius="6" Padding="4"

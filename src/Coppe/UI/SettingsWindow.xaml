@@ -89,7 +89,7 @@
                         </StackPanel>
                     </Grid>
 
-                    <CheckBox x:Name="EasyBox" Margin="0,4,0,8" Click="OnEasyClicked" VerticalContentAlignment="Center" Content="かんたんモード（大きな文字で、押すだけで貼り付け）"/>
+                    <CheckBox x:Name="EasyBox" Margin="0,4,0,8" Checked="OnEasyChanged" Unchecked="OnEasyChanged" VerticalContentAlignment="Center" Content="かんたんモード（大きな文字で、押すだけで貼り付け）"/>
                     <CheckBox x:Name="StartupBox" Margin="0,0,0,22" VerticalContentAlignment="Center" Content="パソコンの起動時に coppe も始める"/>
 
                     <Grid Style="{StaticResource Row}">
