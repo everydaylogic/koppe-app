@@ -70,6 +70,9 @@ namespace Coppe.UI
         private int _openedTick, _lostFocusTick, _viewTick;
         private bool _wasFront;
         private readonly AskOverlay _ask = new AskOverlay();
+        /// <summary>さっき消したもの。少しの間だけ、元に戻せる。</summary>
+        private ClipStore.Removed _undo;
+        private readonly DispatcherTimer _undoTimer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(8) };
         /// <summary>登録したものを編集している。保存（登録を書き換える）と、貼り付け（今回だけ）のどちらもできる。</summary>
         private bool _both;
         /// <summary>編集を始めたときの中身。変えたかどうかを見るため。</summary>
@@ -163,6 +166,7 @@ namespace Coppe.UI
             TitleBox.TextChanged += (s, e) => CheckChanged();
             FolderBox.AddHandler(TextBoxBase.TextChangedEvent, new TextChangedEventHandler((s, e) => CheckChanged()));
             Root.Children.Add(_ask);
+            _undoTimer.Tick += (s, e) => ForgetUndo();
             PreviewKeyUp += (s, e) => { if (IsAltKey(e)) e.Handled = true; };
         }
 
@@ -461,6 +465,7 @@ namespace Coppe.UI
             _mode = Mode.Hidden;
             if (_menu != null) _menu.IsOpen = false;
             _ask.Hide();
+            ForgetUndo();
             Hide();
             if (_editing != null && _editingSnippet) _store.DiscardSnippet(_editing);
             _editing = null;
@@ -831,6 +836,7 @@ namespace Coppe.UI
                 case Key2.E: Edit(Selected); break;
                 case Key2.R: OpenUrl(Selected); break;
                 case Key2.Delete: DeleteQuick(Selected); break;
+                case Key2.Z: Undo(); break;
             }
             if (_mode == Mode.Hold) UpdateHints();
         }
@@ -839,7 +845,7 @@ namespace Coppe.UI
         private enum Key2
         {
             Enter = 0x0D, Escape = 0x1B, Space = 0x20, PageUp = 0x21, PageDown = 0x22, Left = 0x25, Up = 0x26, Right = 0x27, Down = 0x28, Delete = 0x2E,
-            B = 'B', C = 'C', E = 'E', F = 'F', P = 'P', R = 'R', S = 'S', T = 'T', X = 'X',
+            B = 'B', C = 'C', E = 'E', F = 'F', P = 'P', R = 'R', S = 'S', T = 'T', X = 'X', Z = 'Z',
         }
 
         private void OnHoldReleased(int held)
@@ -938,6 +944,8 @@ namespace Coppe.UI
                 case Key.R when ctrl: OpenUrl(Selected); break;
                 case Key.S when ctrl: ReadScreen(); break;
                 case Key.Delete when ctrl: DeleteQuick(Selected); break;
+                // 消した直後だけ。検索欄の打ち直しより、消したものを戻す方を先にする
+                case Key.Z when ctrl && _undo != null: Undo(); break;
                 default: return;
             }
             e.Handled = true;
@@ -1379,8 +1387,40 @@ namespace Coppe.UI
         private void Delete(Clip clip)
         {
             int index = Items.SelectedIndex;
-            _store.Delete(clip);
+            _undo = _store.DeleteForUndo(clip);
             Reload(_filter, index + 1 < _rows.Count ? _rows[index + 1].Clip : index > 0 ? _rows[index - 1].Clip : null);
+            if (_undo == null) return;
+            // 消したことと、戻し方を、一覧の下に少しの間だけ出す
+            UndoKey.Text = _mode == Mode.Hold ? "Z" : "Ctrl+Z";
+            UndoBar.Visibility = Visibility.Visible;
+            _undoTimer.Stop();
+            _undoTimer.Start();
+        }
+
+        private void OnUndo(object sender, RoutedEventArgs e) => Undo();
+
+        /// <summary>さっき消したものを、元の場所に戻して選ぶ。</summary>
+        private void Undo()
+        {
+            ClipStore.Removed undo = _undo;
+            ForgetUndo();
+            if (undo == null) return;
+            Clip back;
+            try { back = _store.Restore(undo); }
+            catch (Exception e) when (e is System.IO.IOException || e is UnauthorizedAccessException)
+            {
+                Log.Write(e);
+                back = null;
+            }
+            if (back == null) { _notify("元に戻せませんでした", "消した画像のファイルを、書き戻せませんでした。"); return; }
+            Reload(_filter, back);
+        }
+
+        private void ForgetUndo()
+        {
+            _undoTimer.Stop();
+            _undo = null;
+            UndoBar.Visibility = Visibility.Collapsed;
         }
 
         private void OpenUrl(Clip clip)

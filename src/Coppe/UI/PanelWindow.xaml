@@ -362,6 +362,16 @@
                 </ListBox.ItemTemplate>
             </ListBox>
 
+            <!-- 消した直後だけ、一覧の下に重ねて出す。一覧は動かさない -->
+            <Border x:Name="UndoBar" Grid.Row="3" HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="0,0,0,10" Panel.ZIndex="5"
+                    Background="#3B2A1E" CornerRadius="8" Padding="14,5,6,5" Visibility="Collapsed">
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="削除しました" Foreground="White" FontSize="13" VerticalAlignment="Center" Margin="0,0,14,0"/>
+                    <Button x:Name="UndoButton" Style="{StaticResource Plain}" Background="#F8CD90" Foreground="#4A2812" FontWeight="Bold" Padding="10,4"
+                            Focusable="False" Click="OnUndo">取り消す</Button>
+                    <TextBlock x:Name="UndoKey" Foreground="#C9B8A8" FontSize="11" VerticalAlignment="Center" Margin="8,0,4,0"/>
+                </StackPanel>
+            </Border>
             <StackPanel x:Name="EmptyBox" Grid.Row="3" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="30">
                 <TextBlock x:Name="EmptyText" Foreground="{StaticResource Sub}" TextAlignment="Center" TextWrapping="Wrap" LineHeight="24" IsHitTestVisible="False"/>
                 <!-- 登録したものが1つもないときは、ここから始められるように -->

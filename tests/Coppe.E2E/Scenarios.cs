@@ -2134,6 +2134,32 @@ internal static partial class Program
             Tap('X'); Up(ALT); Sleep(300);
             HoldOpen(); Sleep(600); Shot("c-hold"); Tap(ESC); Up(ALT); Sleep(200);
         });
+        Try("消してすぐなら、取り消せる", () =>
+        {
+            bool Has(string t) => Stored().Any(c => c.Text == t);
+            CloseAll(); Copy("戻すもの"); Copy("一番上");
+            OpenTap(); Tap(DOWN); Sleep(200);
+            Down(CTRL); Tap(0x2E); Up(CTRL); Sleep(400); Shot("undo-bar");
+            Report("消すと「削除しました」と「取り消す」が出る", "True True False", PanelTexts().Contains("削除しました") + " " + PanelButtons().Contains("取り消す") + " " + Has("戻すもの"));
+            Down(CTRL); Tap('Z'); Up(CTRL); Sleep(400);
+            Report("Ctrl+Zで元の場所に戻り、選ばれる。知らせは消える", "True 戻すもの False", Has("戻すもの") + " " + VisibleRowsSelected() + " " + PanelTexts().Contains("削除しました"));
+            Down(CTRL); Tap(0x2E); Up(CTRL); Sleep(400); Invoke("取り消す"); Sleep(400);
+            Report("ボタンでも取り消せる", true, Has("戻すもの"));
+            Down(CTRL); Tap(0x2E); Up(CTRL); Sleep(400); Tap(ESC); Sleep(300);
+            OpenTap(); Down(CTRL); Tap('Z'); Up(CTRL); Sleep(400);
+            Report("閉じた後は、取り消せない", false, Has("戻すもの"));
+            CloseAll();
+            Copy("戻すもの"); Copy("一番上");
+            Check("押したまま消して、Zで戻し、離すと戻したものが貼られる", "戻すもの", () =>
+            {
+                HoldOpen(); Tap('V'); Sleep(200); Tap(0x2E); Sleep(400);
+                Report("押したままでも出る。キーはZ", "True True", PanelTexts().Contains("削除しました") + " " + PanelTexts().Split('|').Contains("Z"));
+                Tap('Z'); Sleep(400); Up(ALT);
+            });
+            OpenTap(); Tap(DOWN); Down(CTRL); Tap(0x2E); Up(CTRL); Sleep(9000);
+            Report("しばらくすると知らせは消えて、取り消せなくなる", "False False", PanelTexts().Contains("削除しました") + " " + PanelButtons().Contains("取り消す"));
+            CloseAll();
+        });
     }
 
 
