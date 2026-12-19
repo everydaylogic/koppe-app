@@ -1719,7 +1719,7 @@ namespace Coppe.UI
             {
                 bool empty = box.Text.Length == 0;
                 hint.Visibility = empty ? Visibility.Visible : Visibility.Hidden;     // 幅は名前の分だけ取っておく
-                box.SetResourceReference(BackgroundProperty, empty ? "Field" : "Pick");
+                box.SetResourceReference(BackgroundProperty, empty ? "Surface" : "Pick");
             }
             Show();
             box.TextChanged += (s, e) => { Show(); UpdateFill(); };
@@ -1742,7 +1742,7 @@ namespace Coppe.UI
             {
                 string text = _fillBoxes.First(b => b.Tag.Equals(copy.Tag)).Text;
                 copy.Text = text.Length > 0 ? text : (string)copy.Tag;
-                copy.SetResourceReference(TextElement.BackgroundProperty, text.Length > 0 ? "Pick" : "Field");
+                copy.SetResourceReference(TextElement.BackgroundProperty, text.Length > 0 ? "Pick" : "Surface");
                 copy.SetResourceReference(TextElement.ForegroundProperty, text.Length > 0 ? "Ink" : "Sub");
             }
             FillHint.Text = LaterBlank() != null ? "Enterで次へ" : CopyOnly ? "Enterでコピー" : "Enterで貼り付け";

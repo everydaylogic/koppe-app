@@ -63,7 +63,7 @@ namespace Coppe.UI
                 Effect = new DropShadowEffect { BlurRadius = 24, ShadowDepth = 6, Direction = 270, Opacity = 0.28, Color = Color.FromRgb(0x17, 0x20, 0x2B) },
                 Child = stack,
             };
-            card.SetResourceReference(Border.BackgroundProperty, "Field");
+            card.SetResourceReference(Border.BackgroundProperty, "Surface");
             KeyboardNavigation.SetTabNavigation(card, KeyboardNavigationMode.Cycle);
             KeyboardNavigation.SetDirectionalNavigation(card, KeyboardNavigationMode.Cycle);
             Children.Add(card);

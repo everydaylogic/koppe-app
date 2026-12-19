@@ -21,7 +21,7 @@
     <SolidColorBrush x:Key="Faint" Color="#6B7682"/>
     <SolidColorBrush x:Key="Hush" Color="#8694A3"/>
     <SolidColorBrush x:Key="Paper" Color="White"/>
-    <SolidColorBrush x:Key="Field" Color="White"/>
+    <SolidColorBrush x:Key="Surface" Color="White"/>
     <SolidColorBrush x:Key="OnBrand" Color="White"/>
     <SolidColorBrush x:Key="Well" Color="#F0F3F6"/>
     <SolidColorBrush x:Key="Edge" Color="#B4BFCA"/>
@@ -112,7 +112,7 @@
     <Style x:Key="Cap" TargetType="ContentControl">
         <Setter Property="Focusable" Value="False"/>
         <Setter Property="IsHitTestVisible" Value="False"/>
-        <Setter Property="Background" Value="{DynamicResource Field}"/>
+        <Setter Property="Background" Value="{DynamicResource Surface}"/>
         <Setter Property="BorderBrush" Value="{DynamicResource Edge}"/>
         <Setter Property="Foreground" Value="{DynamicResource Ink}"/>
         <Setter Property="VerticalAlignment" Value="Center"/>
@@ -245,7 +245,7 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="RadioButton">
-                    <Border x:Name="Box" Background="{DynamicResource Field}" BorderBrush="{DynamicResource Outline}" BorderThickness="1" CornerRadius="8">
+                    <Border x:Name="Box" Background="{DynamicResource Surface}" BorderBrush="{DynamicResource Outline}" BorderThickness="1" CornerRadius="8">
                         <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
                     </Border>
                     <ControlTemplate.Triggers>
@@ -344,7 +344,7 @@
 
     <!-- 地が灰色の所に置く、白いボタン（かんたんモード） -->
     <Style x:Key="Outlined" TargetType="Button" BasedOn="{StaticResource Plain}">
-        <Setter Property="Background" Value="{DynamicResource Field}"/>
+        <Setter Property="Background" Value="{DynamicResource Surface}"/>
         <Setter Property="BorderBrush" Value="{DynamicResource Outline}"/>
         <Setter Property="BorderThickness" Value="1"/>
     </Style>
@@ -360,7 +360,7 @@
 
     <Style x:Key="Field" TargetType="TextBox">
         <Setter Property="Foreground" Value="{DynamicResource Ink}"/>
-        <Setter Property="Background" Value="{DynamicResource Field}"/>
+        <Setter Property="Background" Value="{DynamicResource Surface}"/>
         <Setter Property="CaretBrush" Value="{DynamicResource Ink}"/>
         <Setter Property="FontSize" Value="15"/>
         <Setter Property="Padding" Value="8,7"/>
@@ -409,7 +409,7 @@
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsKeyboardFocused" Value="True">
                             <Setter TargetName="Ring" Property="Visibility" Value="Visible"/>
-                            <Setter TargetName="Box" Property="Background" Value="{DynamicResource Field}"/>
+                            <Setter TargetName="Box" Property="Background" Value="{DynamicResource Surface}"/>
                         </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>
@@ -507,7 +507,7 @@
             <Setter.Value>
                 <ControlTemplate TargetType="ComboBox">
                     <Grid>
-                        <Border x:Name="Box" Background="{DynamicResource Field}" BorderBrush="{DynamicResource Outline}" BorderThickness="1" CornerRadius="6"/>
+                        <Border x:Name="Box" Background="{DynamicResource Surface}" BorderBrush="{DynamicResource Outline}" BorderThickness="1" CornerRadius="6"/>
                         <Border x:Name="Ring" BorderBrush="{DynamicResource Link}" BorderThickness="2" CornerRadius="6" IsHitTestVisible="False" Visibility="Collapsed"/>
                         <ToggleButton Style="{StaticResource ComboArrow}" Focusable="False" ClickMode="Press"
                                       IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}"/>
@@ -519,7 +519,7 @@
                                  BorderThickness="0" Background="Transparent" Foreground="{TemplateBinding Foreground}"/>
                         <Popup x:Name="PART_Popup" Placement="Bottom" VerticalOffset="3" AllowsTransparency="True" Focusable="False"
                                IsOpen="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}">
-                            <Border Background="{DynamicResource Field}" BorderBrush="{DynamicResource Outline}" BorderThickness="1" CornerRadius="6" Padding="4"
+                            <Border Background="{DynamicResource Surface}" BorderBrush="{DynamicResource Outline}" BorderThickness="1" CornerRadius="6" Padding="4"
                                     MinWidth="{TemplateBinding ActualWidth}" MaxHeight="{TemplateBinding MaxDropDownHeight}">
                                 <ScrollViewer>
                                     <ItemsPresenter KeyboardNavigation.DirectionalNavigation="Contained"/>
@@ -557,7 +557,7 @@
                             <ColumnDefinition Width="*"/>
                         </Grid.ColumnDefinitions>
                         <Grid Width="15" Height="15" VerticalAlignment="Center">
-                            <Border x:Name="Box" Background="{DynamicResource Field}" BorderBrush="{DynamicResource Sub}" BorderThickness="1.3" CornerRadius="3"/>
+                            <Border x:Name="Box" Background="{DynamicResource Surface}" BorderBrush="{DynamicResource Sub}" BorderThickness="1.3" CornerRadius="3"/>
                             <Path x:Name="Mark" Data="M3.5,7.5 L6.3,10.3 L11.5,4.5" Stroke="{DynamicResource Ink}" StrokeThickness="1.8"
                                   StrokeStartLineCap="Round" StrokeEndLineCap="Round" Visibility="Collapsed"/>
                         </Grid>
@@ -583,7 +583,7 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="ToolTip">
-                    <Border Background="{DynamicResource Field}" BorderBrush="{DynamicResource PopEdge}" BorderThickness="1" CornerRadius="4" Padding="8,5">
+                    <Border Background="{DynamicResource Surface}" BorderBrush="{DynamicResource PopEdge}" BorderThickness="1" CornerRadius="4" Padding="8,5">
                         <ContentPresenter/>
                     </Border>
                 </ControlTemplate>
@@ -600,12 +600,12 @@
                 <ControlTemplate TargetType="ContextMenu">
                     <Grid Margin="12,8,12,18">
                         <!-- 影は別の板に付ける。文字に付けると、文字がぼやける -->
-                        <Border Background="{DynamicResource Field}" CornerRadius="8">
+                        <Border Background="{DynamicResource Surface}" CornerRadius="8">
                             <Border.Effect>
                                 <DropShadowEffect BlurRadius="16" ShadowDepth="4" Direction="270" Opacity="0.22" Color="#17202B"/>
                             </Border.Effect>
                         </Border>
-                        <Border Background="{DynamicResource Field}" BorderBrush="{DynamicResource PopEdge}" BorderThickness="1" CornerRadius="8" Padding="5">
+                        <Border Background="{DynamicResource Surface}" BorderBrush="{DynamicResource PopEdge}" BorderThickness="1" CornerRadius="8" Padding="5">
                             <StackPanel IsItemsHost="True" KeyboardNavigation.DirectionalNavigation="Cycle"/>
                         </Border>
                     </Grid>

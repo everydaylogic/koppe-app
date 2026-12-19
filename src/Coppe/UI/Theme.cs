@@ -24,7 +24,7 @@ namespace Coppe.UI
             ("Faint", 0xFF948779),
             ("Hush", 0xFF85786D),
             ("Paper", 0xFF211D1A),
-            ("Field", 0xFF2A2420),
+            ("Surface", 0xFF2A2420),
             ("Line", 0xFF3A332D),
             ("LineSoft", 0xFF2F2925),
             ("Rule", 0xFF4A4038),
